@@ -1,5 +1,7 @@
 # Checkout & Frete — Padrões de Projeto com Spring Boot
 
+![CI](https://github.com/Luisin07/checkout-frete-patterns/actions/workflows/ci.yml/badge.svg)
+
 API REST de **checkout de e-commerce com cálculo de frete multi-transportadora**, construída para aplicar padrões de projeto (GoF) em um problema real, e não em exemplos de livro.
 
 O cenário: uma loja precisa oferecer várias modalidades de frete (Correios, transportadora com API legada, retirada na loja), validar o pedido antes de fechar e disparar ações pós-venda (e-mail, baixa de estoque) sem acoplar tudo num único service gigante.
@@ -162,6 +164,8 @@ mvn test
 - `FreteServiceTest`: Strategy, Template Method e Adapter (valores, ordenação, cobertura regional)
 - `ValidacaoChainTest`: cada elo da corrente interrompendo no ponto certo
 - `CheckoutApiTest`: fluxo completo via HTTP, incluindo a publicação do evento (Observer)
+
+Os testes também rodam automaticamente a cada push via **GitHub Actions** (`.github/workflows/ci.yml`).
 
 ## Como estender
 
